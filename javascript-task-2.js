@@ -1,81 +1,93 @@
-// Стандартные объекты
-let str = "JavaScript";
-let num = 12.345;
-let date = new Date();
-let examples = [
-    ["String", [
-        ["length", str.length], ["toUpperCase()", str.toUpperCase()],
-        ["toLowerCase()", str.toLowerCase()], ["charAt(0)", str.charAt(0)],
-        ["indexOf('Script')", str.indexOf("Script")], ["slice(0, 4)", str.slice(0, 4)],
-        ["replace('Java', 'Type')", str.replace("Java", "Type")]
-    ]],
-    ["Number", [
-        ["toFixed(2)", num.toFixed(2)], ["toPrecision(4)", num.toPrecision(4)],
-        ["toString()", num.toString()], ["Number.isInteger(12)", Number.isInteger(12)],
-        ["Number.isFinite(12)", Number.isFinite(12)], ["Number.parseFloat('12.5')", Number.parseFloat("12.5")],
-        ["Number.parseInt('12.5')", Number.parseInt("12.5")]
-    ]],
-    ["Math", [
-        ["PI", Math.PI], ["abs(-5)", Math.abs(-5)], ["sqrt(25)", Math.sqrt(25)],
-        ["pow(2, 3)", Math.pow(2, 3)], ["round(2.6)", Math.round(2.6)],
-        ["floor(2.6)", Math.floor(2.6)], ["ceil(2.1)", Math.ceil(2.1)]
-    ]],
-    ["Date", [
-        ["getFullYear()", date.getFullYear()], ["getMonth()", date.getMonth()],
-        ["getDate()", date.getDate()], ["getDay()", date.getDay()],
-        ["getHours()", date.getHours()], ["getMinutes()", date.getMinutes()],
-        ["getSeconds()", date.getSeconds()]
-    ]]
-];
-for (let group of examples) {
-    let h = document.createElement("h3");
-    h.textContent = group[0];
-    document.getElementById("objects").appendChild(h);
-    for (let example of group[1]) {
-        let p = document.createElement("p");
-        p.textContent = example[0] + " = " + example[1];
-        document.getElementById("objects").appendChild(p);
-    }
+// 1. Стандартные объекты
+function showObjects() {
+    var s = "JavaScript";
+    var n = 12.345;
+    var d = new Date();
+    var result = "<h3>String</h3>";
+    result += "length: " + s.length + "<br>";
+    result += "toUpperCase: " + s.toUpperCase() + "<br>";
+    result += "toLowerCase: " + s.toLowerCase() + "<br>";
+    result += "charAt(0): " + s.charAt(0) + "<br>";
+    result += "indexOf('Script'): " + s.indexOf("Script") + "<br>";
+    result += "slice(0, 4): " + s.slice(0, 4) + "<br>";
+    result += "replace('Java', 'Type'): " + s.replace("Java", "Type");
+
+    result += "<h3>Number</h3>";
+    result += "toFixed(2): " + n.toFixed(2) + "<br>";
+    result += "toPrecision(4): " + n.toPrecision(4) + "<br>";
+    result += "toString: " + n.toString() + "<br>";
+    result += "isInteger(12): " + Number.isInteger(12) + "<br>";
+    result += "isFinite(12): " + Number.isFinite(12) + "<br>";
+    result += "parseFloat('12.5'): " + Number.parseFloat("12.5") + "<br>";
+    result += "parseInt('12.5'): " + Number.parseInt("12.5");
+
+    result += "<h3>Math</h3>";
+    result += "PI: " + Math.PI + "<br>";
+    result += "abs(-5): " + Math.abs(-5) + "<br>";
+    result += "sqrt(25): " + Math.sqrt(25) + "<br>";
+    result += "pow(2, 3): " + Math.pow(2, 3) + "<br>";
+    result += "round(2.6): " + Math.round(2.6) + "<br>";
+    result += "floor(2.6): " + Math.floor(2.6) + "<br>";
+    result += "ceil(2.1): " + Math.ceil(2.1);
+
+    result += "<h3>Date</h3>";
+    result += "getFullYear: " + d.getFullYear() + "<br>";
+    result += "getMonth: " + d.getMonth() + "<br>";
+    result += "getDate: " + d.getDate() + "<br>";
+    result += "getDay: " + d.getDay() + "<br>";
+    result += "getHours: " + d.getHours() + "<br>";
+    result += "getMinutes: " + d.getMinutes() + "<br>";
+    result += "getSeconds: " + d.getSeconds();
+    document.getElementById("objects").innerHTML = result;
 }
 
+// 2. Передача данных
 function copyText() {
     document.getElementById("target").value = document.getElementById("source").value;
 }
 
 function calculate() {
-    let value = document.getElementById("numberInput").value;
-    let n = Number(value);
-    document.getElementById("numberResult").value =
-        value.trim() === "" || !Number.isFinite(n) ? "ошибка ввода" : n * n;
+    var x = document.getElementById("numberInput").value;
+    if (x.trim() == "" || !isFinite(x)) {
+        document.getElementById("numberResult").value = "ошибка ввода";
+    } else {
+        document.getElementById("numberResult").value = x * x;
+    }
 }
 
-// Массив разных типов
-let array = ["Строка", 25, true, null, 3.14];
-for (let item of array) {
-    let cell = document.getElementById("arrayRow").insertCell();
-    cell.textContent = String(item);
+// 3. Массивы
+var mas = ["Привет", 25, true, null];
+for (var i = 0; i < mas.length; i++) {
+    document.getElementById("arrayRow").insertCell().textContent = String(mas[i]);
 }
 
-let students = [];
+var students = [];
 function addStudent() {
-    let surname = document.getElementById("surname").value.trim();
-    if (!surname) return;
-    let a = Number(document.getElementById("score1").value);
-    let b = Number(document.getElementById("score2").value);
-    let c = Number(document.getElementById("score3").value);
-    let sum = a + b + c;
-    let percent = sum / 30 * 100;
-    students.push({surname, a, b, c, sum, percent});
-    students.sort((x, y) => x.surname.localeCompare(y.surname, "ru"));
-    let table = document.getElementById("studentRows");
-    table.textContent = "";
-    let passed = 0;
-    for (let student of students) {
-        let result = student.percent >= 60 ? "зачет" : "не зачет";
-        if (student.percent >= 60) passed++;
-        let row = table.insertRow();
-        for (let value of [student.surname, student.a, student.b, student.c, student.sum, student.percent.toFixed(1), result]) {
-            row.insertCell().textContent = value;
+    var name = document.getElementById("surname").value;
+    var a = Number(document.getElementById("score1").value);
+    var b = Number(document.getElementById("score2").value);
+    var c = Number(document.getElementById("score3").value);
+    students.push([name, a, b, c]);
+    students.sort(function(x, y) {
+        return x[0].localeCompare(y[0], "ru");
+    });
+
+    var table = document.getElementById("studentRows");
+    table.innerHTML = "";
+    var passed = 0;
+    for (var i = 0; i < students.length; i++) {
+        var s = students[i];
+        var sum = s[1] + s[2] + s[3];
+        var percent = sum / 30 * 100;
+        var result = "не зачет";
+        if (percent >= 60) {
+            result = "зачет";
+            passed++;
+        }
+        var row = table.insertRow();
+        var values = [s[0], s[1], s[2], s[3], sum, percent.toFixed(1), result];
+        for (var k = 0; k < values.length; k++) {
+            row.insertCell().textContent = values[k];
         }
     }
     document.getElementById("total").textContent = students.length;
@@ -83,7 +95,8 @@ function addStudent() {
     document.getElementById("studentForm").reset();
 }
 
+// 4. Фрейм
 function toggleFrame() {
-    let frame = document.getElementById("siteFrame");
+    var frame = document.getElementById("siteFrame");
     frame.hidden = !frame.hidden;
 }
