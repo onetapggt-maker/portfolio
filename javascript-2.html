@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Задание 2 по JavaScript</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a href="index.html"><img class="logo" src="images/logo.svg" alt="На главную"></a>
+<nav><a href="index.html">Главная</a><a href="javascript.html">Задание 1</a></nav></header>
+<main>
+<h1>Задание 2 по JavaScript</h1>
+<h2>1. Стандартные объекты</h2>
+<div id="objects"></div>
+<h2>2. Передача данных в программу</h2>
+<p>а) Перенос текста</p>
+<form onsubmit="copyText(); return false;">
+<input type="text" id="source" aria-label="Исходный текст">
+<input type="text" id="target" aria-label="Результат" readonly>
+<button>Перенести</button>
+</form>
+<p>б) Вычисление квадрата числа</p>
+<form onsubmit="calculate(); return false;">
+<input type="text" id="numberInput" aria-label="Число">
+<input type="text" id="numberResult" aria-label="Результат" readonly>
+<button>Посчитать</button>
+</form>
+<h2>3. Работа с массивами</h2>
+<p>а) Массив разных типов</p>
+<table border="1"><tbody><tr id="arrayRow"></tr></tbody></table>
+<p>б) Данные студентов</p>
+<p>Три занятия по 10 баллов. Зачет — от 60%.</p>
+<form onsubmit="addStudent(); return false;" id="studentForm">
+<label>Фамилия <input id="surname" required></label>
+<label>Занятие 1 <input type="number" id="score1" min="0" max="10" required></label>
+<label>Занятие 2 <input type="number" id="score2" min="0" max="10" required></label>
+<label>Занятие 3 <input type="number" id="score3" min="0" max="10" required></label>
+<button>Добавить</button>
+</form>
+<table border="1">
+<thead><tr><th>Фамилия</th><th>Занятие 1</th><th>Занятие 2</th><th>Занятие 3</th><th>Сумма</th><th>%</th><th>Результат</th></tr></thead>
+<tbody id="studentRows"></tbody>
+</table>
+<p>Всего студентов: <span id="total">0</span></p>
+<p>Сдали зачет: <span id="passed">0</span></p>
+<h2>4. Улучшение сайта</h2>
+<button onclick="toggleFrame()">Показать / скрыть фрейм</button>
+<p><iframe id="siteFrame" src="about.html" title="Обо мне" width="100%" height="300"></iframe></p>
+</main>
+<script src="javascript-task-2.js"></script>
+</body>
+</html>
