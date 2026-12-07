@@ -8,10 +8,11 @@
 </head>
 <body>
 <header><a href="index.html"><img class="logo" src="images/logo.svg" alt="На главную"></a>
-<nav><a href="index.html">Главная</a><a href="javascript.html">Задание 1</a></nav></header>
-<main>
+<nav><a href="index.html">Главная</a><a href="about.html">Обо мне</a><a href="skills.html">Навыки</a><a href="projects.html">Проекты</a><a href="javascript.html">JavaScript</a><a href="medicine-ticket-4.html">Мед</a></nav></header>
+<main class="appear">
 <h1>Задание 2 по JavaScript</h1>
 <h2>1. Стандартные объекты</h2>
+<button onclick="showObjects()">Показать примеры</button>
 <div id="objects"></div>
 <h2>2. Передача данных в программу</h2>
 <p>а) Перенос текста</p>
@@ -32,10 +33,10 @@
 <p>б) Данные студентов</p>
 <p>Три занятия по 10 баллов. Зачет — от 60%.</p>
 <form onsubmit="addStudent(); return false;" id="studentForm">
-<label>Фамилия <input id="surname" required></label>
-<label>Занятие 1 <input type="number" id="score1" min="0" max="10" required></label>
-<label>Занятие 2 <input type="number" id="score2" min="0" max="10" required></label>
-<label>Занятие 3 <input type="number" id="score3" min="0" max="10" required></label>
+<input id="surname" placeholder="Фамилия" required>
+<input type="number" id="score1" min="0" max="10" placeholder="Балл 1" required>
+<input type="number" id="score2" min="0" max="10" placeholder="Балл 2" required>
+<input type="number" id="score3" min="0" max="10" placeholder="Балл 3" required>
 <button>Добавить</button>
 </form>
 <table border="1">
@@ -46,8 +47,8 @@
 <p>Сдали зачет: <span id="passed">0</span></p>
 <h2>4. Улучшение сайта</h2>
 <button onclick="toggleFrame()">Показать / скрыть фрейм</button>
-<p><iframe id="siteFrame" src="about.html" title="Обо мне" width="100%" height="300"></iframe></p>
+<p><iframe id="siteFrame" hidden src="skills.html" title="Навыки" width="100%" height="200"></iframe></p>
 </main>
-<script src="javascript-task-2.js"></script>
+<script src="javascript-task-2.js?v=2"></script>
 </body>
 </html>
