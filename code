@@ -1,0 +1,132 @@
+
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+#include <clocale>
+using namespace std;
+
+//заполнение массива
+void func2(int* mas, int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        mas[i] = rand() % 20;
+    }
+}
+
+//вывод массива
+void print(int* mas, int n)
+{
+    for (int i = 0; i < n; i++)
+    {
+        cout << mas[i] << " ";
+    }
+    cout << endl;
+}
+
+//сортировка хоара
+void QSort(int* mas, int LG, int PG)
+{
+    int i = LG, j = PG;
+    int X = mas[LG + ((PG - LG) / 4) * 2]; //опорный элемент
+
+    while (i <= j)
+    {
+        while (mas[i] < X) i += 2;
+        while (mas[j] > X) j -= 2;
+
+        if (i <= j)
+        {
+            //меняем элементы местами
+            int T;
+            T = mas[i];
+            mas[i] = mas[j];
+            mas[j] = T;
+            i += 2;
+            j -= 2;
+        }
+    }
+
+    //сортируем оставшиеся части
+    if (LG < j) QSort(mas, LG, j);
+    if (i < PG) QSort(mas, i, PG);
+}
+
+int main()
+{
+    setlocale(LC_ALL, "RUS");
+    srand(time(0));
+
+    int n, M, K;
+    cout << "Введите размерность массива: ";
+    cin >> n;
+
+    int* mas = new int[n];
+
+    func2(mas, n);
+    cout << "Исходный массив: ";
+    print(mas, n);
+
+    cout << "Введите M и K: ";
+    cin >> M >> K;
+
+    int LG = -1, PG = -1;
+
+    //ищем индексы элементов
+    for (int i = 0; i < n; i++)
+    {
+        if (mas[i] == M && LG == -1) LG = i;
+        if (mas[i] == K && PG == -1) PG = i;
+    }
+
+    if (LG == -1 || PG == -1)
+    {
+        cout << "Элементы не найдены" << endl;
+    }
+    else
+    {
+        //меняем границы если нужно
+        if (LG > PG)
+        {
+            int T = LG;
+            LG = PG;
+            PG = T;
+        }
+
+        //проверяем количество элементов между границами
+        if (PG - LG - 1 < 5)
+        {
+            cout << "Сортировка производиться не будет" << endl;
+        }
+        else
+        {
+            //исключаем сами границы
+            LG++;
+            PG--;
+
+            //оставляем нечетные индексы
+            if (LG % 2 == 0) LG++;
+            if (PG % 2 == 0) PG--;
+
+            int kol = 0;
+
+            cout << "Элементы которые будут сортироваться: ";
+
+            for (int i = LG; i <= PG; i += 2)
+            {
+                cout << mas[i] << " ";
+                kol++;
+            }
+
+            cout << endl;
+            cout << "Количество элементов: " << kol << endl;
+
+            QSort(mas, LG, PG);
+
+            cout << "Отсортированный массив: ";
+            print(mas, n);
+        }
+    }
+
+    delete[] mas;
+}
